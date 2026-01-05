@@ -1,0 +1,141 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Blyat Hub | Library",
+   LoadingTitle = "Blyat Hub",
+   LoadingSubtitle = "by blyatscripts",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "blyat",
+      FileName = "blyat"
+   },
+   Discord = {
+      Enabled = false,
+      Invite = "",
+      RememberJoins = true
+   },
+   KeySystem = false
+})
+
+
+local buttonData = {
+    ["Murder Mystery 2"] = "",
+["Adopt Me"] = "",
+    ["Ronix Hub"] = "",
+    ["Thunder Z Hub"] = "https://raw.githubusercontent.com/ThundarZ/Welcome/refs/heads/main/Main/GaG/Main.lua",
+    ["Limit Hub"] = "https://raw.githubusercontent.com/FakeModz/LimitHub/refs/heads/main/LimitHub_Luarmor_E.lua",
+    ["Speed Hub"] = "https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua",
+    ["Quantum Hub"] = "https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"
+}
+
+local lastUsedScript = "None"
+
+local function ExecuteScript(name, url)
+    lastUsedScript = name
+    Rayfield:Notify({
+       Title = "Executing",
+       Content = name,
+       Duration = 3,
+       Image = 4483362458,
+    })
+    
+    local success, err = pcall(function()
+        loadstring(game:HttpGet(url))()
+    end)
+    
+    if not success then
+        Rayfield:Notify({
+           Title = "Error",
+           Content = "Failed: " .. name,
+           Duration = 5,
+           Image = 4483362458,
+        })
+        warn("Failed to execute script:", err)
+    else
+        Rayfield:Notify({
+           Title = "Success",
+           Content = name .. " loaded!",
+           Duration = 3,
+           Image = 4483362458,
+        })
+    end
+end
+
+local AllTab = Window:CreateTab("ALL", 4483362458)
+
+for name, url in pairs(buttonData) do
+    AllTab:CreateButton({
+       Name = name,
+       Callback = function()
+           ExecuteScript(name, url)
+       end,
+    })
+end
+
+local AdoptMeTab = Window:CreateTab("ADM", 4483362458)
+
+for name, url in pairs(buttonData) do
+    if name:find("Adopt Me") then
+        AdoptMeTab:CreateButton({
+           Name = name:gsub("Adopt Me %(%s*(.-)%s*%)", "%1"),
+           Callback = function()
+               ExecuteScript(name, url)
+           end,
+        })
+    end
+end
+
+local MM2Tab = Window:CreateTab("MM2", 4483362458)
+
+for name, url in pairs(buttonData) do
+    if name:find("Murder Mystery 2") then
+        MM2Tab:CreateButton({
+           Name = name:gsub("Murder Mystery 2 %(%s*(.-)%s*%)", "%1"),
+           Callback = function()
+               ExecuteScript(name, url)
+           end,
+        })
+    end
+end
+
+local OthersTab = Window:CreateTab("OTHERS", 4483362458)
+
+local hubs = {
+    "Ronix Hub",
+    "Thunder Z Hub", 
+    "Limit Hub",
+    "Speed Hub",
+    "Quantum Hub"
+}
+
+for _, name in ipairs(hubs) do
+    if buttonData[name] then
+        OthersTab:CreateButton({
+           Name = name,
+           Callback = function()
+               ExecuteScript(name, buttonData[name])
+           end,
+        })
+    end
+end
+
+local InfoTab = Window:CreateTab("Info", 4483362458)
+
+InfoTab:CreateParagraph({
+    Title = "Blyat Hub Library",
+    Content = "Select a script from the tabs to execute it. Last Used: " .. lastUsedScript
+})
+
+InfoTab:CreateButton({
+   Name = "Show Last Used",
+   Callback = function()
+       Rayfield:Notify({
+          Title = "Last Used Script",
+          Content = lastUsedScript,
+          Duration = 4,
+          Image = 4483362458,
+       })
+   end,
+})
+
+Rayfield:LoadConfiguration()
